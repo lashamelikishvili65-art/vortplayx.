@@ -1,359 +1,411 @@
-
 <!DOCTYPE html>
 <html lang="ka">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VortPlayX | Gaming World</title>
+<title>VortPlayX | Gaming Store</title>
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+ font-family:Arial,sans-serif;
+ background:#080b14;color:white;
+}
+header{
+ display:flex;justify-content:space-between;align-items:center;
+ padding:22px 7%;background:#090d18;
+ border-bottom:1px solid #20283a;
+ position:sticky;top:0;z-index:10;
+}
+.logo{font-size:27px;font-weight:900;color:#35c8ff}
+nav a{color:#ddd;text-decoration:none;margin-left:22px;font-size:14px}
+nav a:hover{color:#35c8ff}
+
+.hero{
+ min-height:390px;padding:90px 8%;
+ display:flex;flex-direction:column;justify-content:center;
+ background:linear-gradient(90deg,rgba(3,7,18,.95),rgba(3,7,18,.35)),url("background.jpg") center/cover;
+}
+.hero h1{font-size:48px;max-width:600px}
+.hero p{color:#c3c9d5;margin:18px 0;font-size:17px}
+.main-btn{
+ display:inline-block;background:#18a9e5;color:white;
+ padding:13px 24px;border-radius:7px;text-decoration:none;
+ width:max-content;font-weight:bold;
 }
 
-body {
-    background: #080b14;
-    color: white;
-    font-family: Arial, sans-serif;
-    min-height: 100vh;
+section{padding:45px 7%}
+.section-title{font-size:27px;margin-bottom:25px}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:25px}
+input{
+ background:#151d2c;color:white;border:1px solid #303b50;
+ padding:13px;border-radius:7px;outline:none;
+}
+#search{flex:1;min-width:200px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:25px}
+.filters button,.fav-filter{
+ background:#182235;color:white;border:1px solid #303b50;
+ padding:11px 17px;border-radius:7px;cursor:pointer;
+}
+.filters button.active,.filters button:hover,.fav-filter:hover,
+.fav-filter.active{
+ background:#119edc;border-color:#119edc;
 }
 
-.background {
-    position: fixed;
-    inset: 0;
-    background:
-        linear-gradient(rgba(5,8,18,.82), rgba(5,8,18,.94)),
-        url("background.jpg") center/cover no-repeat;
-    z-index: -2;
+.games{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+ gap:22px;
+}
+.game{
+ background:#111a2a;border:1px solid #26344b;
+ border-radius:12px;overflow:hidden;transition:.25s;
+}
+.game:hover{transform:translateY(-5px);border-color:#20baff}
+.game img{width:100%;height:155px;object-fit:cover}
+.game-info{padding:17px}
+.game-info h3{font-size:19px;margin-bottom:9px}
+.game-info p{color:#aeb9ca;font-size:13px;line-height:1.5}
+.game-meta{font-size:12px;color:#46caff;margin:12px 0}
+.card-actions{display:flex;gap:8px;margin-top:13px}
+.card-actions button{
+ border:0;padding:10px;border-radius:6px;
+ cursor:pointer;font-size:13px;
+}
+.details{background:#168fc9;color:white;flex:1}
+.favorite{background:#26364e;color:white}
+.favorite.saved{background:#a52e54}
+
+footer{
+ text-align:center;padding:30px;color:#8995a8;
+ border-top:1px solid #20283a;margin-top:30px;
+}
+.modal{
+ display:none;position:fixed;inset:0;background:#000c;
+ z-index:20;align-items:center;justify-content:center;padding:20px;
+}
+.modal-content{
+ background:#111a2a;border:1px solid #33435b;
+ padding:25px;border-radius:12px;max-width:550px;width:100%;
+ max-height:85vh;overflow:auto;
+}
+.modal-content img{width:100%;border-radius:8px;margin:15px 0}
+.modal-content p{color:#c2cada;line-height:1.7;margin:10px 0}
+.close{
+ float:right;background:#26364e;color:white;border:0;
+ padding:8px 13px;border-radius:6px;cursor:pointer;
 }
 
-header {
-    height: 75px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 7%;
-    background: rgba(5,8,18,.85);
-    border-bottom: 1px solid #252b40;
-    position: sticky;
-    top: 0;
-    z-index: 10;
-}
-
-.logo {
-    font-size: 27px;
-    font-weight: bold;
-    color: #00d9ff;
-    letter-spacing: 1px;
-}
-
-nav a {
-    color: white;
-    text-decoration: none;
-    margin-left: 25px;
-    font-size: 14px;
-}
-
-nav a:hover {
-    color: #00d9ff;
-}
-
-.hero {
-    min-height: 330px;
-    padding: 90px 8%;
-    background: linear-gradient(90deg, rgba(5,8,18,.9), transparent);
-}
-
-.hero h1 {
-    font-size: 48px;
-    margin-bottom: 15px;
-}
-
-.hero h1 span {
-    color: #00d9ff;
-}
-
-.hero p {
-    color: #c3c9d8;
-    max-width: 500px;
-    line-height: 1.7;
-}
-
-.hero button {
-    margin-top: 25px;
-    padding: 14px 28px;
-    background: #00c8ee;
-    border: none;
-    border-radius: 6px;
-    color: #06101a;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.container {
-    width: 86%;
-    max-width: 1300px;
-    margin: 35px auto;
-}
-
-.section-title {
-    font-size: 25px;
-    margin-bottom: 25px;
-}
-
-.section-title span {
-    color: #00d9ff;
-}
-
-.search {
-    width: 100%;
-    padding: 15px;
-    border-radius: 8px;
-    border: 1px solid #303951;
-    background: #111827;
-    color: white;
-    margin-bottom: 22px;
-    outline: none;
-    font-size: 15px;
-}
-
-.categories {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-    margin-bottom: 30px;
-}
-
-.categories button {
-    padding: 10px 20px;
-    border: 1px solid #26344c;
-    background: #111827;
-    color: white;
-    border-radius: 20px;
-    cursor: pointer;
-}
-
-.categories button:hover,
-.categories button.active {
-    background: #00c8ee;
-    color: #06101a;
-}
-
-.games {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 24px;
-}
-
-.game {
-    background: #111827;
-    border: 1px solid #27344a;
-    border-radius: 12px;
-    overflow: hidden;
-    transition: .25s;
-}
-
-.game:hover {
-    transform: translateY(-7px);
-    border-color: #00d9ff;
-    box-shadow: 0 8px 30px rgba(0,217,255,.15);
-}
-
-.game img {
-    width: 100%;
-    height: 165px;
-    object-fit: cover;
-    display: block;
-}
-
-.game-info {
-    padding: 17px;
-}
-
-.game-info h3 {
-    margin-bottom: 9px;
-}
-
-.game-info p {
-    color: #9ba8bd;
-    font-size: 13px;
-    margin-bottom: 15px;
-}
-
-.game-info a {
-    display: block;
-    text-align: center;
-    padding: 11px;
-    background: #00c8ee;
-    color: #06101a;
-    font-weight: bold;
-    text-decoration: none;
-    border-radius: 6px;
-}
-
-.game-info a:hover {
-    background: #62e8ff;
-}
-
-footer {
-    margin-top: 70px;
-    padding: 30px;
-    text-align: center;
-    background: #080d19;
-    color: #8793a9;
-    border-top: 1px solid #202a3d;
-}
-
-@media(max-width: 650px) {
-    header {
-        padding: 0 5%;
-    }
-    nav a {
-        margin-left: 10px;
-        font-size: 12px;
-    }
-    .hero h1 {
-        font-size: 34px;
-    }
+@media(max-width:600px){
+ header{padding:17px 5%;flex-direction:column;gap:15px}
+ nav a{margin:0 7px}
+ .hero{padding:65px 6%;min-height:330px}
+ .hero h1{font-size:34px}
+ section{padding:35px 5%}
+ .games{grid-template-columns:1fr}
+ .game img{height:190px}
 }
 </style>
 </head>
 
 <body>
 
-<div class="background"></div>
-
 <header>
-    <div class="logo">VortPlayX</div>
-    <nav>
-        <a href="#">მთავარი</a>
-        <a href="#games">თამაშები</a>
-        <a href="#about">ჩვენ შესახებ</a>
-    </nav>
+ <div class="logo">VortPlayX</div>
+ <nav>
+  <a href="#">მთავარი</a>
+  <a href="#games">თამაშები</a>
+  <a href="#about">ჩვენ შესახებ</a>
+ </nav>
 </header>
 
-<section class="hero">
-    <h1>ENTER THE <span>GAMING</span> WORLD</h1>
-    <p>აღმოაჩინე საინტერესო თამაშები, გაეცანი ახალ სიახლეებს და იპოვე შენი შემდეგი საყვარელი თამაში VortPlayX-ზე.</p>
-    <button onclick="document.getElementById('games').scrollIntoView({behavior:'smooth'})">
-        EXPLORE GAMES
-    </button>
+<div class="hero">
+ <h1>ENTER THE GAMING WORLD</h1>
+ <p>აღმოაჩინე თამაშები ერთ სივრცეში.</p>
+ <a class="main-btn" href="#games">თამაშების ნახვა</a>
+</div>
+
+<section id="games">
+ <h2 class="section-title">აღმოაჩინე თამაშები</h2>
+
+ <div class="toolbar">
+  <input id="search" type="text" placeholder="მოძებნე თამაში...">
+  <button class="fav-filter" onclick="showFavorites(this)">♥ Favorites</button>
+ </div>
+
+ <div class="filters">
+  <button class="active" onclick="filterGames('All',this)">ყველა</button>
+  <button onclick="filterGames('PC',this)">PC</button>
+  <button onclick="filterGames('Android',this)">Android</button>
+  <button onclick="filterGames('iOS',this)">iPhone</button>
+  <button onclick="filterGames('Racing',this)">Racing</button>
+  <button onclick="filterGames('Action',this)">Action</button>
+ </div>
+
+ <div class="games" id="gamesList"></div>
 </section>
 
-<main class="container" id="games">
-    <h2 class="section-title">POPULAR <span>GAMES</span></h2>
-
-    <input class="search" id="search" type="text"
-    placeholder="🔍 მოძებნე თამაში..." oninput="filterGames()">
-
-    <div class="categories">
-        <button class="active" onclick="setCategory('all',this)">ყველა</button>
-        <button onclick="setCategory('mobile',this)">Mobile</button>
-        <button onclick="setCategory('pc',this)">PC</button>
-        <button onclick="setCategory('racing',this)">Racing</button>
-    </div>
-
-    <div class="games">
-
-        <div class="game" data-category="mobile">
-            <img src="blockblast.jpg" alt="Block Blast">
-            <div class="game-info">
-                <h3>Block Blast</h3>
-                <p>Mobile • Puzzle</p>
-                <a href="https://play.google.com/store/search?q=Block%20Blast&c=apps" target="_blank">ნახვა</a>
-            </div>
-        </div>
-
-        <div class="game" data-category="mobile">
-            <img src="minecraft.jpg" alt="Minecraft">
-            <div class="game-info">
-                <h3>Minecraft</h3>
-                <p>Mobile / PC • Adventure</p>
-                <a href="https://www.minecraft.net/" target="_blank">ნახვა</a>
-            </div>
-        </div>
-
-        <div class="game" data-category="mobile">
-            <img src="carparking2.jpg" alt="Car Parking Multiplayer 2">
-            <div class="game-info">
-                <h3>Car Parking Multiplayer 2</h3>
-                <p>Mobile • Simulator</p>
-                <a href="https://play.google.com/store/search?q=Car%20Parking%20Multiplayer%202&c=apps" target="_blank">ნახვა</a>
-            </div>
-        </div>
-
-        <div class="game" data-category="racing">
-            <img src="forza.jpg" alt="Forza Horizon 5">
-            <div class="game-info">
-                <h3>Forza Horizon 5</h3>
-                <p>PC • Racing</p>
-                <a href="https://store.steampowered.com/app/1551360/Forza_Horizon_5/" target="_blank">ნახვა</a>
-            </div>
-        </div>
-
-        <div class="game" data-category="pc">
-            <img src="gta.jpg" alt="GTA V">
-            <div class="game-info">
-                <h3>Grand Theft Auto V</h3>
-                <p>PC • Open World</p>
-                <a href="https://store.steampowered.com/app/3240220/" target="_blank">ნახვა</a>
-            </div>
-        </div>
-
-        <div class="game" data-category="racing">
-            <img src="nfs.jpg" alt="Need for Speed">
-            <div class="game-info">
-                <h3>Need for Speed</h3>
-                <p>PC • Racing</p>
-                <a href="https://store.steampowered.com/search/?term=Need+for+Speed" target="_blank">ნახვა</a>
-            </div>
-        </div>
-
-    </div>
-</main>
-
-<section class="container" id="about">
-    <h2 class="section-title">ABOUT <span>VORTPLAYX</span></h2>
-    <p style="color:#aab5c8;line-height:1.8">
-        VortPlayX არის გეიმინგ პლატფორმა, სადაც შეგიძლია აღმოაჩინო
-        სხვადასხვა ჟანრის თამაშები და გაეცნო მათ ინფორმაციას.
-    </p>
+<section id="about">
+ <h2 class="section-title">VortPlayX</h2>
+ <p style="color:#aeb9ca;line-height:1.8">
+ VortPlayX არის Gaming პლატფორმა, სადაც შეგიძლია აღმოაჩინო
+ სხვადასხვა თამაშები, გაეცნო მათ ინფორმაციას და გადახვიდე
+ ოფიციალურ ჩამოტვირთვის გვერდებზე.
+ </p>
 </section>
 
-<footer>
-    © 2026 VortPlayX | Gaming Without Limits
-</footer>
+<footer>© 2026 VortPlayX — Gaming Store</footer>
+
+<div class="modal" id="gameModal" onclick="if(event.target===this)closeModal()">
+ <div class="modal-content">
+  <button class="close" onclick="closeModal()">დახურვა ✕</button>
+  <div id="modalBody"></div>
+ </div>
+</div>
 
 <script>
-let selectedCategory = "all";
+const games = [
+ {
+  name:"Block Blast",
+  image:"blockblast.jpg",
+  category:"Android",
+  genre:"Puzzle",
+  version:"ინფორმაცია მალე",
+  updated:"ინფორმაცია მალე",
+  description:"სახალისო თავსატეხი, სადაც ბლოკები სწორად უნდა განათავსო.",
+  link:"https://play.google.com/store/search?q=Block%20Blast&c=apps"
+ },
+ {
+  name:"Minecraft PC",
+  image:"minecraft.jpg",
+  category:"PC",
+  genre:"Sandbox",
+  version:"26.4.1",
+  updated:"17.12.2026",
+  description:"Minecraft Java Edition — PC ვერსია.",
+  link:"https://www.minecraft.net/"
+ },
+ {
+  name:"Minecraft Android",
+  image:"minecraft.jpg",
+  category:"Android",
+  genre:"Sandbox",
+  version:"26.71",
+  updated:"14.12.2026",
+  description:"Minecraft Bedrock Edition — Android ვერსია.",
+  link:"https://play.google.com/store/apps/details?id=com.mojang.minecraftpe"
+ },
+ {
+  name:"Car Parking Multiplayer 2",
+  image:"carparking2.jpg",
+  category:"Android",
+  genre:"Racing",
+  version:"ინფორმაცია მალე",
+  updated:"ინფორმაცია მალე",
+  description:"მანქანების მართვა, პარკინგი და ონლაინ თამაში.",
+  link:"https://play.google.com/store/search?q=Car%20Parking%20Multiplayer%202&c=apps"
+ },
+ {
+  name:"Forza Horizon 5",
+  image:"forza.jpg",
+  category:"PC",
+  genre:"Racing",
+  version:"3.688.317.0 (Microsoft Store)",
+  updated:"02.12.2026",
+  description:"ღია სამყაროს სარბოლო თამაში უამრავი ავტომობილით.",
+  link:"https://store.steampowered.com/app/1551360/"
+ },
+ {
+  name:"GTA V",
+  image:"gta.jpg",
+  category:"PC",
+  genre:"Action",
+  version:"ინფორმაცია მალე",
+  updated:"ინფორმაცია მალე",
+  description:"ღია სამყაროს სათავგადასავლო თამაში.",
+  link:"https://store.steampowered.com/app/3240220/"
+ },
+ {
+  name:"Need for Speed",
+  image:"nfs.jpg",
+  category:"PC",
+  genre:"Racing",
+  version:"ინფორმაცია მალე",
+  updated:"ინფორმაცია მალე",
+  description:"სარბოლო თამაში სწრაფი მანქანებით.",
+  link:"https://store.steampowered.com/search/?term=Need+for+Speed"
+ },
+ {
+  name:"One Piece Fighting Path MOD",
+  image:"onepiece.jpg",
+  category:"Android",
+  genre:"Action",
+  version:"MOD",
+  updated:"ინფორმაცია მალე",
+  description:"One Piece-ის სამყაროზე დაფუძნებული საბრძოლო თამაში Android-ისთვის. არაოფიციალური MOD ვერსია.",
+  link:"https://drive.usercontent.google.com/download?id=1qdzDhpUCjhFmImd-P9evloL3UNA38dRs&export",
+  mod:true
+ },
 
-function filterGames() {
-    const search = document.getElementById("search").value.toLowerCase();
+ // iPhone თამაშები ქვემოთ
 
-    document.querySelectorAll(".game").forEach(game => {
-        const name = game.querySelector("h3").textContent.toLowerCase();
-        const category = game.dataset.category;
+ {
+  name:"Minecraft iPhone",
+  image:"minecraft.jpg",
+  category:"iOS",
+  genre:"Sandbox",
+  version:"iPhone",
+  updated:"App Store",
+  description:"Minecraft — ბლოკების სამყარო iPhone-ისთვის.",
+  link:"https://apps.apple.com/app/id479516143"
+ },
+ {
+  name:"Car Parking Multiplayer 2 iPhone",
+  image:"carparking2.jpg",
+  category:"iOS",
+  genre:"Racing",
+  version:"iPhone",
+  updated:"App Store",
+  description:"Car Parking Multiplayer 2 — iPhone ვერსია.",
+  link:"https://apps.apple.com/app/id6514315118"
+ }
+];
 
-        const matchesSearch = name.includes(search);
-        const matchesCategory =
-            selectedCategory === "all" || category === selectedCategory;
-
-        game.style.display = matchesSearch && matchesCategory ? "block" : "none";
-    });
+let favorites=[];
+try{
+ favorites=JSON.parse(localStorage.getItem("vortFavorites")||"[]");
+ if(!Array.isArray(favorites)) favorites=[];
+}catch(e){
+ favorites=[];
 }
 
-function setCategory(category, button) {
-    selectedCategory = category;
+let currentCategory="All";
+let favoritesOnly=false;
 
-    document.querySelectorAll(".categories button").forEach(btn => {
-        btn.classList.remove("active");
-    });
+function renderGames(){
+ const search=document.getElementById("search").value.toLowerCase();
+ const list=document.getElementById("gamesList");
+ list.innerHTML="";
 
-    button.classList.add("active");
-    filterGames();
+ const filtered=games.filter(game=>{
+  return game.name.toLowerCase().includes(search) &&
+   (currentCategory==="All" ||
+    game.category===currentCategory ||
+    game.genre===currentCategory) &&
+   (!favoritesOnly || favorites.includes(game.name));
+ });
+
+ if(filtered.length===0){
+  list.innerHTML="<p>თამაშები ვერ მოიძებნა.</p>";
+  return;
+ }
+
+ filtered.forEach(game=>{
+  const saved=favorites.includes(game.name);
+  const index=games.indexOf(game);
+  const platform=game.category==="iOS"?"iPhone":game.category;
+
+  list.innerHTML+=`
+   <div class="game">
+    <img src="${game.image}" alt="${game.name}"
+     onerror="this.style.display='none'">
+    <div class="game-info">
+     <h3>${game.name}</h3>
+     <p>${game.description}</p>
+     <div class="game-meta">
+      ${platform} · ${game.genre} · ვერსია: ${game.version}
+     </div>
+     <div class="card-actions">
+      <button class="details" onclick="showDetails(${index})">დეტალები</button>
+      <button class="favorite ${saved?'saved':''}"
+       onclick="toggleFavorite(${index})">${saved?'♥':'♡'}</button>
+     </div>
+    </div>
+   </div>`;
+ });
 }
+
+function filterGames(category,button){
+ currentCategory=category;
+ favoritesOnly=false;
+
+ document.querySelectorAll(".filters button").forEach(b=>{
+  b.classList.remove("active");
+ });
+
+ document.querySelector(".fav-filter").classList.remove("active");
+ button.classList.add("active");
+ renderGames();
+}
+
+function toggleFavorite(index){
+ const name=games[index].name;
+
+ if(favorites.includes(name)){
+  favorites=favorites.filter(item=>item!==name);
+ }else{
+  favorites.push(name);
+ }
+
+ try{
+  localStorage.setItem("vortFavorites",JSON.stringify(favorites));
+ }catch(e){}
+
+ renderGames();
+}
+
+function showFavorites(button){
+ favoritesOnly=!favoritesOnly;
+ currentCategory="All";
+
+ document.querySelectorAll(".filters button").forEach(b=>{
+  b.classList.remove("active");
+ });
+
+ button.classList.toggle("active",favoritesOnly);
+
+ if(!favoritesOnly){
+  document.querySelector(".filters button").classList.add("active");
+ }
+
+ renderGames();
+}
+
+function showDetails(index){
+ const game=games[index];
+ const platform=game.category==="iOS"?"iPhone":game.category;
+ const linkText=game.mod?"Google Drive — APK":
+  game.category==="iOS"?"App Store":
+  game.category==="Android"?"Google Play":"ოფიციალური გვერდი";
+
+ document.getElementById("modalBody").innerHTML=`
+  <h2>${game.name}</h2>
+  <img src="${game.image}" alt="${game.name}">
+  <p>${game.description}</p>
+  <p><b>პლატფორმა:</b> ${platform}</p>
+  <p><b>კატეგორია:</b> ${game.genre}</p>
+  <p><b>ვერსია:</b> ${game.version}</p>
+  <p><b>ბოლო განახლება:</b> ${game.updated}</p>
+  <a class="main-btn" style="margin-top:12px"
+   href="${game.link}" target="_blank" rel="noopener noreferrer">
+   ${linkText}
+  </a>
+  ${game.mod?'<p>არაოფიციალური APK. ფაილის უსაფრთხოება დადასტურებული არ არის.</p>':''}
+ `;
+
+ document.getElementById("gameModal").style.display="flex";
+}
+
+function closeModal(){
+ document.getElementById("gameModal").style.display="none";
+}
+
+document.getElementById("search").addEventListener("input",renderGames);
+
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape") closeModal();
+});
+
+renderGames();
 </script>
 
 </body>
