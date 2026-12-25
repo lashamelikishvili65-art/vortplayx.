@@ -1,0 +1,360 @@
+
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VortPlayX | Gaming World</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #080b14;
+    color: white;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+}
+
+.background {
+    position: fixed;
+    inset: 0;
+    background:
+        linear-gradient(rgba(5,8,18,.82), rgba(5,8,18,.94)),
+        url("background.jpg") center/cover no-repeat;
+    z-index: -2;
+}
+
+header {
+    height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 7%;
+    background: rgba(5,8,18,.85);
+    border-bottom: 1px solid #252b40;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    color: #00d9ff;
+    letter-spacing: 1px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #00d9ff;
+}
+
+.hero {
+    min-height: 330px;
+    padding: 90px 8%;
+    background: linear-gradient(90deg, rgba(5,8,18,.9), transparent);
+}
+
+.hero h1 {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.hero h1 span {
+    color: #00d9ff;
+}
+
+.hero p {
+    color: #c3c9d8;
+    max-width: 500px;
+    line-height: 1.7;
+}
+
+.hero button {
+    margin-top: 25px;
+    padding: 14px 28px;
+    background: #00c8ee;
+    border: none;
+    border-radius: 6px;
+    color: #06101a;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.container {
+    width: 86%;
+    max-width: 1300px;
+    margin: 35px auto;
+}
+
+.section-title {
+    font-size: 25px;
+    margin-bottom: 25px;
+}
+
+.section-title span {
+    color: #00d9ff;
+}
+
+.search {
+    width: 100%;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #303951;
+    background: #111827;
+    color: white;
+    margin-bottom: 22px;
+    outline: none;
+    font-size: 15px;
+}
+
+.categories {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.categories button {
+    padding: 10px 20px;
+    border: 1px solid #26344c;
+    background: #111827;
+    color: white;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.categories button:hover,
+.categories button.active {
+    background: #00c8ee;
+    color: #06101a;
+}
+
+.games {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+}
+
+.game {
+    background: #111827;
+    border: 1px solid #27344a;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: .25s;
+}
+
+.game:hover {
+    transform: translateY(-7px);
+    border-color: #00d9ff;
+    box-shadow: 0 8px 30px rgba(0,217,255,.15);
+}
+
+.game img {
+    width: 100%;
+    height: 165px;
+    object-fit: cover;
+    display: block;
+}
+
+.game-info {
+    padding: 17px;
+}
+
+.game-info h3 {
+    margin-bottom: 9px;
+}
+
+.game-info p {
+    color: #9ba8bd;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.game-info a {
+    display: block;
+    text-align: center;
+    padding: 11px;
+    background: #00c8ee;
+    color: #06101a;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 6px;
+}
+
+.game-info a:hover {
+    background: #62e8ff;
+}
+
+footer {
+    margin-top: 70px;
+    padding: 30px;
+    text-align: center;
+    background: #080d19;
+    color: #8793a9;
+    border-top: 1px solid #202a3d;
+}
+
+@media(max-width: 650px) {
+    header {
+        padding: 0 5%;
+    }
+    nav a {
+        margin-left: 10px;
+        font-size: 12px;
+    }
+    .hero h1 {
+        font-size: 34px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+
+<header>
+    <div class="logo">VortPlayX</div>
+    <nav>
+        <a href="#">მთავარი</a>
+        <a href="#games">თამაშები</a>
+        <a href="#about">ჩვენ შესახებ</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>ENTER THE <span>GAMING</span> WORLD</h1>
+    <p>აღმოაჩინე საინტერესო თამაშები, გაეცანი ახალ სიახლეებს და იპოვე შენი შემდეგი საყვარელი თამაში VortPlayX-ზე.</p>
+    <button onclick="document.getElementById('games').scrollIntoView({behavior:'smooth'})">
+        EXPLORE GAMES
+    </button>
+</section>
+
+<main class="container" id="games">
+    <h2 class="section-title">POPULAR <span>GAMES</span></h2>
+
+    <input class="search" id="search" type="text"
+    placeholder="🔍 მოძებნე თამაში..." oninput="filterGames()">
+
+    <div class="categories">
+        <button class="active" onclick="setCategory('all',this)">ყველა</button>
+        <button onclick="setCategory('mobile',this)">Mobile</button>
+        <button onclick="setCategory('pc',this)">PC</button>
+        <button onclick="setCategory('racing',this)">Racing</button>
+    </div>
+
+    <div class="games">
+
+        <div class="game" data-category="mobile">
+            <img src="blockblast.jpg" alt="Block Blast">
+            <div class="game-info">
+                <h3>Block Blast</h3>
+                <p>Mobile • Puzzle</p>
+                <a href="https://play.google.com/store/search?q=Block%20Blast&c=apps" target="_blank">ნახვა</a>
+            </div>
+        </div>
+
+        <div class="game" data-category="mobile">
+            <img src="minecraft.jpg" alt="Minecraft">
+            <div class="game-info">
+                <h3>Minecraft</h3>
+                <p>Mobile / PC • Adventure</p>
+                <a href="https://www.minecraft.net/" target="_blank">ნახვა</a>
+            </div>
+        </div>
+
+        <div class="game" data-category="mobile">
+            <img src="carparking2.jpg" alt="Car Parking Multiplayer 2">
+            <div class="game-info">
+                <h3>Car Parking Multiplayer 2</h3>
+                <p>Mobile • Simulator</p>
+                <a href="https://play.google.com/store/search?q=Car%20Parking%20Multiplayer%202&c=apps" target="_blank">ნახვა</a>
+            </div>
+        </div>
+
+        <div class="game" data-category="racing">
+            <img src="forza.jpg" alt="Forza Horizon 5">
+            <div class="game-info">
+                <h3>Forza Horizon 5</h3>
+                <p>PC • Racing</p>
+                <a href="https://store.steampowered.com/app/1551360/Forza_Horizon_5/" target="_blank">ნახვა</a>
+            </div>
+        </div>
+
+        <div class="game" data-category="pc">
+            <img src="gta.jpg" alt="GTA V">
+            <div class="game-info">
+                <h3>Grand Theft Auto V</h3>
+                <p>PC • Open World</p>
+                <a href="https://store.steampowered.com/app/3240220/" target="_blank">ნახვა</a>
+            </div>
+        </div>
+
+        <div class="game" data-category="racing">
+            <img src="nfs.jpg" alt="Need for Speed">
+            <div class="game-info">
+                <h3>Need for Speed</h3>
+                <p>PC • Racing</p>
+                <a href="https://store.steampowered.com/search/?term=Need+for+Speed" target="_blank">ნახვა</a>
+            </div>
+        </div>
+
+    </div>
+</main>
+
+<section class="container" id="about">
+    <h2 class="section-title">ABOUT <span>VORTPLAYX</span></h2>
+    <p style="color:#aab5c8;line-height:1.8">
+        VortPlayX არის გეიმინგ პლატფორმა, სადაც შეგიძლია აღმოაჩინო
+        სხვადასხვა ჟანრის თამაშები და გაეცნო მათ ინფორმაციას.
+    </p>
+</section>
+
+<footer>
+    © 2026 VortPlayX | Gaming Without Limits
+</footer>
+
+<script>
+let selectedCategory = "all";
+
+function filterGames() {
+    const search = document.getElementById("search").value.toLowerCase();
+
+    document.querySelectorAll(".game").forEach(game => {
+        const name = game.querySelector("h3").textContent.toLowerCase();
+        const category = game.dataset.category;
+
+        const matchesSearch = name.includes(search);
+        const matchesCategory =
+            selectedCategory === "all" || category === selectedCategory;
+
+        game.style.display = matchesSearch && matchesCategory ? "block" : "none";
+    });
+}
+
+function setCategory(category, button) {
+    selectedCategory = category;
+
+    document.querySelectorAll(".categories button").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    button.classList.add("active");
+    filterGames();
+}
+</script>
+
+</body>
+</html>
